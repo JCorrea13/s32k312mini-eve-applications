@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+/.metadata/
+
+.metadata/
+FreeRTOS_TAD_logs/
+RemoteSystemsTempFiles/
+ZephyrRTOS_TAD_logs/
