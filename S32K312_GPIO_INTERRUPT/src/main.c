@@ -91,7 +91,7 @@ int main(void)
     while(1)
     {
         // LED ON (activo en bajo)
-    	//do{} while (IP_SIUL2->GPDI58 == 0);
+    	do{} while (IP_SIUL2->GPDI58 == 0);
         IP_SIUL2->GPDO30 = 0U;			//Page 439 Reference Manual
 
         Delay(500000);

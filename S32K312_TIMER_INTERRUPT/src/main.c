@@ -48,9 +48,9 @@ int main(void)
       Arrancar temporizador
     -----------------------------------------*/
 
-    IP_PIT_0->TIMER[0].TCTRL = PIT_TCTRL_TEN(1)+ PIT_TCTRL_TIE(1);
+    IP_PIT_0->TIMER[0].TCTRL = PIT_TCTRL_TEN(1)+ PIT_TCTRL_TIE(1); //Habilitador de la interrupcion en el timer
 
-    NVIC_EnableIRQ(PIT0_IRQn);
+    NVIC_EnableIRQ(PIT0_IRQn);  // Habilitardor en la interrupcion en el NVIC
     //NVIC->ISER[(((uint32_t)PIT0_IRQn) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)PIT0_IRQn) & 0x1FUL));
 
     /*-----------------------------------------
