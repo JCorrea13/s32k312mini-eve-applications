@@ -26,6 +26,9 @@
          </generated_project_files>
          <pins_profile>
             <processor_version>0.0.0</processor_version>
+            <external_user_signals>
+               <properties/>
+            </external_user_signals>
          </pins_profile>
          <functions_list>
             <function name="PortContainer_0_BOARD_InitPeripherals">
@@ -49,6 +52,12 @@
                   </pin>
                   <pin peripheral="LPUART6" signal="lpuart6_rx" pin_num="145" pin_signal="PTA15"/>
                   <pin peripheral="LPUART6" signal="lpuart6_tx" pin_num="143" pin_signal="PTA16">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPUART5" signal="lpuart5_rx" pin_num="76" pin_signal="PTB28"/>
+                  <pin peripheral="LPUART5" signal="lpuart5_tx" pin_num="75" pin_signal="PTB27">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT/OUTPUT"/>
                      </pin_features>
@@ -299,14 +308,34 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="Tool" resourceId="Clocks" description="The Clocks tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.driver.Lpuart_Lin" description="Lpuart_Lin is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
-                  <data>true</data>
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.Lpuart_Lin" description="An unsupported version of the Lpuart_Lin in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.IntCtrl_Ip" description="IntCtrl_Ip is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.IntCtrl_Ip" description="An unsupported version of the IntCtrl_Ip in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
                </feature>
             </dependency>
          </dependencies>
          <generated_project_files>
             <file path="generate/include/DeviceDefinition.h" update_enabled="true"/>
+            <file path="generate/include/IntCtrl_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/IntCtrl_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Lpuart_Lin_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Lpuart_Lin_Ip_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Lpuart_Lin_Ip_Sa_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Lpuart_Uart_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Lpuart_Uart_Ip_Defines.h" update_enabled="true"/>
             <file path="generate/include/Lpuart_Uart_Ip_Sa_PBcfg.h" update_enabled="true"/>
@@ -315,6 +344,8 @@
             <file path="generate/include/Siul2_Port_Ip_Defines.h" update_enabled="true"/>
             <file path="generate/include/Soc_Ips.h" update_enabled="true"/>
             <file path="generate/include/modules.h" update_enabled="true"/>
+            <file path="generate/src/IntCtrl_Ip_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Lpuart_Lin_Ip_Sa_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Lpuart_Uart_Ip_Sa_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/OsIf_Cfg.c" update_enabled="true"/>
          </generated_project_files>
@@ -435,6 +466,38 @@
                                        <setting name="PortPinId" value="3"/>
                                        <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
                                     </struct>
+                                    <struct name="3">
+                                       <setting name="Name" value="PortPin_3"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="4"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                    </struct>
+                                    <struct name="4">
+                                       <setting name="Name" value="PortPin_4"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="5"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                    </struct>
                                  </array>
                               </struct>
                            </array>
@@ -485,6 +548,79 @@
                               </struct>
                            </array>
                         </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Lpuart_Lin" uuid="4bca18d7-9c29-4243-ac15-f3c46cdb12f5" type="Lpuart_Lin" type_id="Lpuart_Lin" mode="ip" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Lpuart_Lin">
+                        <setting name="Name" value="Lpuart_Lin"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="LinGeneral" quick_selection="Default">
+                           <setting name="Name" value="LinGeneral"/>
+                           <setting name="LinDevErrorDetect" value="false"/>
+                           <setting name="LinIndex" value="0"/>
+                           <setting name="LinTimeoutDuration" value="65535"/>
+                           <setting name="LinTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="LinDmaEnable" value="false"/>
+                           <setting name="LinFrameTimeoutDisable" value="true"/>
+                           <array name="LinLpuartStartTimerNotification"/>
+                           <array name="LinLpuartStopTimerNotification"/>
+                           <array name="LinLpuartWakeupTimerNotification"/>
+                           <setting name="LinLpuartEnableAutobaudFeature" value="false"/>
+                           <setting name="LinLpuartSignalMeasurementCallback" value="NULL_PTR"/>
+                        </struct>
+                        <struct name="LinGlobalConfig">
+                           <setting name="Name" value="LinGlobalConfig_0"/>
+                           <array name="LinChannel">
+                              <struct name="0">
+                                 <setting name="Name" value="LinChannel_0"/>
+                                 <setting name="LinChannelId" value="0"/>
+                                 <setting name="LinNodeType" value="MASTER"/>
+                                 <setting name="LinChannelBaudRate" value="19200"/>
+                                 <setting name="BreakLength" value="BL_13"/>
+                                 <setting name="DetectedBreakLength" value="BL_11"/>
+                                 <setting name="LinResponseTimeout" value="14"/>
+                                 <setting name="LinHeaderTimeout" value="44"/>
+                                 <setting name="LinHwChannel" value="LPUART_IP_5"/>
+                                 <setting name="LinInteruptDmaMethod" value="LIN_IP_USING_INTERRUPTS"/>
+                                 <array name="LinDmaRxChannelRef"/>
+                                 <setting name="LinUserCallback" value="NULL_PTR"/>
+                                 <setting name="LinLpuartAutobaudEnable" value="false"/>
+                                 <setting name="LinClockFunctionalGroupRef" value="ClockConfig0"/>
+                              </struct>
+                           </array>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="IntCtrl_Ip" uuid="a0c56b74-f5ae-402b-9f86-0c112f42e850" type="IntCtrl_Ip" type_id="IntCtrl_Ip" mode="ip" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="IntCtrl_Ip">
+                        <setting name="Name" value="IntCtrl_Ip"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
+                        </struct>
+                        <struct name="IntCtrlConfigGeneral">
+                           <setting name="Name" value="IntCtrlConfigGeneral"/>
+                           <setting name="IntCtrlDevErrorDetect" value="true"/>
+                           <setting name="PlatformEnableUserModeSupport" value="false"/>
+                           <setting name="IntctrlEnableMSIConfiguration" value="false"/>
+                        </struct>
+                        <array name="IntCtrlConfig">
+                           <struct name="0">
+                              <setting name="Name" value="IntCtrlConfig_0"/>
+                              <array name="PlatformIsrConfig">
+                                 <struct name="0">
+                                    <setting name="Name" value="PlatformIsrConfig_0"/>
+                                    <setting name="IsrName" value="LPUART5_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="0"/>
+                                    <setting name="IsrHandler" value="Lpuart5_Lin_Isr"/>
+                                 </struct>
+                              </array>
+                           </struct>
+                        </array>
                      </config_set>
                   </instance>
                </instances>

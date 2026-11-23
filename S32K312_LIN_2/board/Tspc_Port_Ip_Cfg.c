@@ -108,6 +108,8 @@ PortContainer_0_BOARD_InitPeripherals:
   - {pin_num: '137', peripheral: SIUL2, signal: 'gpio, 0', pin_signal: PTA0, direction: INPUT/OUTPUT}
   - {pin_num: '145', peripheral: LPUART6, signal: lpuart6_rx, pin_signal: PTA15}
   - {pin_num: '143', peripheral: LPUART6, signal: lpuart6_tx, pin_signal: PTA16, direction: INPUT/OUTPUT}
+  - {pin_num: '76', peripheral: LPUART5, signal: lpuart5_rx, pin_signal: PTB28}
+  - {pin_num: '75', peripheral: LPUART5, signal: lpuart5_tx, pin_signal: PTB27, direction: INPUT/OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
