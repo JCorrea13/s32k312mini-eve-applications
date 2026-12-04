@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" role="img" aria-labelledby="title desc">
+  <title id="title">Topología física CAN de cuatro nodos</title>
+  <desc id="desc">Cuatro transceptores conectados en paralelo a un troncal CAN_H y CAN_L, con resistores de terminación de 120 ohmios entre las líneas en ambos extremos.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #17212b; }
+    .title { font-size: 24px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .small { font-size: 14px; }
+    .rail { stroke: #1769aa; stroke-width: 5; }
+    .tap { stroke: #52616b; stroke-width: 3; fill: none; }
+    .resistor { stroke: #b54708; stroke-width: 3; fill: #fff7ed; }
+    .node { stroke: #34495e; stroke-width: 2; fill: #eef6fc; }
+  </style>
+
+  <text class="title" x="550" y="38" text-anchor="middle">Red CAN lineal · 4 nodos</text>
+  <text class="small" x="550" y="66" text-anchor="middle">Troncal de par trenzado · derivaciones cortas · terminación solo en los dos extremos</text>
+
+  <text class="label" x="24" y="157">CAN_H</text>
+  <text class="label" x="24" y="267">CAN_L</text>
+  <line class="rail" x1="100" y1="150" x2="1000" y2="150" />
+  <line class="rail" x1="100" y1="260" x2="1000" y2="260" />
+
+  <text class="small" x="100" y="104" text-anchor="middle">Extremo A</text>
+  <text class="small" x="1000" y="104" text-anchor="middle">Extremo B</text>
+  <text class="label" x="100" y="126" text-anchor="middle">R_T1 · 120 Ω</text>
+  <text class="label" x="1000" y="126" text-anchor="middle">R_T2 · 120 Ω</text>
+  <path class="resistor" d="M100 150 L100 160 L90 168 L110 178 L90 188 L110 198 L90 208 L110 218 L90 228 L110 238 L100 246 L100 260" />
+  <path class="resistor" d="M1000 150 L1000 160 L990 168 L1010 178 L990 188 L1010 198 L990 208 L1010 218 L990 228 L1010 238 L1000 246 L1000 260" />
+
+  <g>
+    <line class="tap" x1="270" y1="150" x2="270" y2="185" />
+    <rect class="node" x="205" y="185" width="130" height="55" rx="5" />
+    <line class="tap" x1="270" y1="240" x2="270" y2="260" />
+    <text class="small" x="270" y="205" text-anchor="middle">CANH / CANL</text>
+    <text class="label" x="270" y="226" text-anchor="middle">Nodo 1 · 0x01</text>
+  </g>
+  <g>
+    <line class="tap" x1="440" y1="150" x2="440" y2="185" />
+    <rect class="node" x="375" y="185" width="130" height="55" rx="5" />
+    <line class="tap" x1="440" y1="240" x2="440" y2="260" />
+    <text class="small" x="440" y="205" text-anchor="middle">CANH / CANL</text>
+    <text class="label" x="440" y="226" text-anchor="middle">Nodo 2 · 0x02</text>
+  </g>
+  <g>
+    <line class="tap" x1="610" y1="150" x2="610" y2="185" />
+    <rect class="node" x="545" y="185" width="130" height="55" rx="5" />
+    <line class="tap" x1="610" y1="240" x2="610" y2="260" />
+    <text class="small" x="610" y="205" text-anchor="middle">CANH / CANL</text>
+    <text class="label" x="610" y="226" text-anchor="middle">Nodo 3 · 0x03</text>
+  </g>
+  <g>
+    <line class="tap" x1="780" y1="150" x2="780" y2="185" />
+    <rect class="node" x="715" y="185" width="130" height="55" rx="5" />
+    <line class="tap" x1="780" y1="240" x2="780" y2="260" />
+    <text class="small" x="780" y="205" text-anchor="middle">CANH / CANL</text>
+    <text class="label" x="780" y="226" text-anchor="middle">Nodo 4 · 0x04</text>
+  </g>
+
+  <text class="small" x="550" y="310" text-anchor="middle">CANH y CANL de cada nodo se conectan al transceptor CAN de su placa.</text>
+  <text class="small" x="550" y="334" text-anchor="middle">Conectar también una referencia GND común. Los resistores van entre CAN_H y CAN_L, no en serie.</text>
+  <text class="small" x="550" y="358" text-anchor="middle">Verificar la terminación integrada de las placas antes de instalar resistores externos.</text>
+</svg>
