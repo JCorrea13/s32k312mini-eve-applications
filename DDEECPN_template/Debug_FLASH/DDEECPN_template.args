@@ -1,0 +1,12 @@
+-T
+"C:/Users/josem/workspaceS32DS/DDEECPN_template/Project_Settings/Linker_Files/S32K312_flash.ld"
+-Wl,-Map,"DDEECPN_template.map"
+-Xlinker
+--gc-sections
+-n
+-mcpu=cortex-m7
+-specs=rdimon.specs
+"./Project_Settings/Startup_Code/boot_header.o"
+"./Project_Settings/Startup_Code/startup_ARMCM7.o"
+"./Project_Settings/Startup_Code/system_ARMCM7.o"
+"./src/main.o"
