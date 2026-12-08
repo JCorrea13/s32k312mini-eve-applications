@@ -1,5 +1,5 @@
 -T
-"C:/Users/josem/workspaceS32DS/DDEECPN_template/Project_Settings/Linker_Files/S32K312_flash.ld"
+"C:/Users/josem/repos/s32k312mini-eve-applications/DDEECPN_template/Project_Settings/Linker_Files/S32K312_flash.ld"
 -Wl,-Map,"DDEECPN_template.map"
 -Xlinker
 --gc-sections

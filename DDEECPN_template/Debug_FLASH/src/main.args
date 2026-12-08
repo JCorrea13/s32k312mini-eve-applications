@@ -1,6 +1,6 @@
 -DINIT_STDBY_RAM
 -DARMCM7_SP
--I"C:/Users/josem/workspaceS32DS/DDEECPN_template/include"
+-I"C:/Users/josem/repos/s32k312mini-eve-applications/DDEECPN_template/include"
 -O0
 -g3
 -Wall

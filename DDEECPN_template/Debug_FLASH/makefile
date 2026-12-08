@@ -30,7 +30,7 @@ DDEECPN_template.siz \
 all: DDEECPN_template.elf secondary-outputs
 
 # Tool invocations
-DDEECPN_template.elf: $(OBJS) C:/Users/josem/workspaceS32DS/DDEECPN_template/Project_Settings/Linker_Files/S32K312_flash.ld $(USER_OBJS)
+DDEECPN_template.elf: $(OBJS) C:/Users/josem/repos/s32k312mini-eve-applications/DDEECPN_template/Project_Settings/Linker_Files/S32K312_flash.ld $(USER_OBJS)
 	@echo 'Building target: $@'
 	@echo 'Invoking: Standard S32DS C Linker'
 	arm-none-eabi-gcc -o "DDEECPN_template.elf" "@DDEECPN_template.args"  $(USER_OBJS) $(LIBS)
